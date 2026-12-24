@@ -138,7 +138,7 @@
     "react-native-builder-bob": {
         "source": "src",
         "output": "lib",
-        "exclude": "**/{__tests__,__fixtures__,__mocks__,generateAPI}/**",
+        "exclude": "**/{__tests__,__fixtures__,__mocks__,generateAPI,projectDocs,scripts}/**",
         "targets": [
             [
                 "module",

@@ -119,6 +119,48 @@ npx @gnanamoorthy/react-native-utils add-skill --dir <path>    # another agent's
 Commit the installed folder so everyone on the project gets it, and re-run the command after
 upgrading the package to keep the instructions in step with the installed version.
 
+### Project docs: decisions and test cases
+
+Record project decisions and manual test cases from the terminal. Each is kept in one Markdown file
+you can commit and serve with your docs:
+
+| File | Holds | Commands |
+|---|---|---|
+| `docs/modules.md` | Modules and their screens, shared by both logs | `make:module`, `make:screen` |
+| `docs/decisions.md` | Decisions, in the order they were added | `make:decision`, `find:decision` |
+| `docs/test-cases.md` | A checklist for testers, then every test case in full | `make:test-case`, `find:test-case` |
+
+```sh
+npx @gnanamoorthy/react-native-utils make:module Auth            # leave out the name to be asked
+npx @gnanamoorthy/react-native-utils make:screen Login           # asks which module it belongs to
+npx @gnanamoorthy/react-native-utils make:decision
+npx @gnanamoorthy/react-native-utils make:test-case
+npx @gnanamoorthy/react-native-utils find:decision auth token    # every word must match
+npx @gnanamoorthy/react-native-utils find:test-case not covered  # cases only tested by hand
+npx @gnanamoorthy/react-native-utils find:test-case '#3'         # by id
+```
+
+Choices are dropdowns: ↑/↓ to move, type to filter, Enter to select. Where several answers are
+allowed, Space ticks each one. Add a module before recording anything for it, and add its screens
+before writing test cases for it.
+
+- **`make:decision`** asks for the module, title, description, status, who decided it, when it was
+  decided and when it was approved.
+- **`make:test-case`** asks for the module, the screens it tests, title, steps (one per line),
+  expected result, which automated tests cover it (unit, integration, Maestro, or none), who wrote
+  it and when.
+- **`find:decision` / `find:test-case`** search every field. If one entry matches, it opens that
+  entry. If several match, they are listed and you pick one. Leave the search blank to list all.
+
+`docs/test-cases.md` opens with a `## Checklist` with one `- [ ]` item per test case. Testers tick
+the cases they have run, and the ticks are kept when new cases are added. Each case below the
+checklist has numbered steps and the expected result.
+
+`--file <path>` points a command at another log, and `--modules <path>` at another modules file.
+Each entry is a `## #<id> <title>` section with its fields as a list. You can edit the files by hand
+as long as you keep those headings. `docs/modules.md` is rewritten when you add a module or screen,
+so put notes elsewhere.
+
 ### Migrating from 1.x
 
 - `createAPI()` now returns `{useAPI, useQuery, useInfiniteQuery, invalidateQueries}` instead of the `useAPI` hook

@@ -17,7 +17,7 @@ describe('SkillInstaller', () => {
 
     it('finds the package root from inside the package', () => {
         const root = SkillInstaller.findPackageRoot(__dirname);
-        expect(JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf-8')).name).toBe('@gnanamoorthy/react-native-utils');
+        expect(JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf-8')).name).toBe('@gnanamoorthy-parameshwaran/react-native-utils');
     });
 
     it('copies the bundled skill, references and examples into the skills directory', () => {

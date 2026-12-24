@@ -1,5 +1,5 @@
 {
-    "name": "@gnanamoorthy/react-native-utils",
+    "name": "@gnanamoorthy-parameshwaran/react-native-utils",
     "version": "2.1.1",
     "description": "Used to store the common utilities for react native app",
     "main": "./lib/module/index.js",
@@ -48,7 +48,7 @@
     },
     "homepage": "https://github.com/gnanamoorthy-parameshwaran/react-native-utils#readme",
     "publishConfig": {
-        "registry": "https://registry.npmjs.org/"
+        "registry": "https://npm.pkg.github.com"
     },
     "devDependencies": {
         "@commitlint/config-conventional": "^19.8.1",

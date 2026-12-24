@@ -3,6 +3,7 @@
         "rootDir": ".",
         "paths": {
             "@gnanamoorthy/react-native-utils": ["./src/index"],
+            "@gnanamoorthy-parameshwaran/react-native-utils": ["./src/index"],
             "@utils/*": ["./src/utils/*"]
         },
         "allowUnreachableCode": false,

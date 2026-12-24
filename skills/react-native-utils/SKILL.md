@@ -45,6 +45,9 @@ Read only what the task needs:
 - Prefer generated client hooks over hand-written `request()` calls when the project has them.
   Don't hand-edit generated files; regenerate them instead.
 
-This skill was installed by `npx @gnanamoorthy/react-native-utils add-skill`. Re-run that command
+The package is published as `@gnanamoorthy-parameshwaran/react-native-utils` and installed under the alias
+`@gnanamoorthy/react-native-utils`: import from the alias, run the CLI with the published name.
+
+This skill was installed by `npx @gnanamoorthy-parameshwaran/react-native-utils add-skill`. Re-run that command
 after upgrading the package rather than editing these files, so the instructions match the
 installed version.

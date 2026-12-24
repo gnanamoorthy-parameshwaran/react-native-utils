@@ -25,7 +25,7 @@ sample output).
 ## Running it
 
 ```sh
-npx @gnanamoorthy/react-native-utils generate-client --config ./client-generator.config.json
+npx @gnanamoorthy-parameshwaran/react-native-utils generate-client --config ./client-generator.config.json
 ```
 
 Without `--config`, `client-generator.config.json` is resolved from the cwd. `specUrl` is fetched

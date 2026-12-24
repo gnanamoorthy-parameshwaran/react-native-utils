@@ -7,9 +7,44 @@ for the problems each piece solves compared with calling `fetch` directly.
 
 ## Installation
 
-```sh
-npm install @gnanamoorthy/react-native-utils
+The package is private on GitHub Packages. You need read access to it and a **classic** GitHub personal
+access token with the `read:packages` scope; fine-grained tokens don't work.
+
+1. Add the token to `~/.npmrc` in your home folder. Never commit it:
+
+   ```ini
+   //npm.pkg.github.com/:_authToken=YOUR_TOKEN
+   ```
+
+2. Add this line to the `.npmrc` in your project and commit it:
+
+   ```ini
+   @gnanamoorthy-parameshwaran:registry=https://npm.pkg.github.com
+   ```
+
+3. Install it under the name your code imports, `@gnanamoorthy/react-native-utils`:
+
+   ```sh
+   npm install @gnanamoorthy/react-native-utils@npm:@gnanamoorthy-parameshwaran/react-native-utils@2
+   ```
+
+CI and cloud builds need a token too.
+
+**Yarn 2 or later** doesn't read `.npmrc`. Set `GITHUB_PACKAGES_TOKEN` in your environment, add this to
+the project's `.yarnrc.yml`, then run step 3 with `yarn add` in place of `npm install`:
+
+```yaml
+npmScopes:
+  gnanamoorthy-parameshwaran:
+    npmRegistryServer: "https://npm.pkg.github.com"
+    npmAlwaysAuth: true
+    npmAuthToken: "${GITHUB_PACKAGES_TOKEN:-}"
 ```
+
+If the install fails:
+
+- **401 or 403**: the token is missing, expired, fine-grained, or lacks `read:packages`.
+- **404**: the registry line from step 2 is missing, or your account has no access to the package.
 
 ## Usage
 
@@ -101,7 +136,7 @@ const {data, fetchNextPage, hasNextPage, isFetchingNextPage, isFetching, refetch
 ### Generating typed hooks from OpenAPI
 
 ```sh
-npx @gnanamoorthy/react-native-utils generate-client --config ./client-generator.config.json
+npx @gnanamoorthy-parameshwaran/react-native-utils generate-client --config ./client-generator.config.json
 ```
 
 See [docs/requirement.md](docs/requirement.md) for the config and the generated output.
@@ -112,8 +147,8 @@ The package ships an [Agent Skill](https://agentskills.io) that teaches AI codin
 use `createAPI`, `useAPI`, `useQuery` and the generator. Install it into your project:
 
 ```sh
-npx @gnanamoorthy/react-native-utils add-skill                 # -> .claude/skills/react-native-utils
-npx @gnanamoorthy/react-native-utils add-skill --dir <path>    # another agent's skills directory
+npx @gnanamoorthy-parameshwaran/react-native-utils add-skill                 # -> .claude/skills/react-native-utils
+npx @gnanamoorthy-parameshwaran/react-native-utils add-skill --dir <path>    # another agent's skills directory
 ```
 
 Commit the installed folder so everyone on the project gets it, and re-run the command after
@@ -131,13 +166,13 @@ you can commit and serve with your docs:
 | `docs/test-cases.md` | A checklist for testers, then every test case in full | `make:test-case`, `find:test-case` |
 
 ```sh
-npx @gnanamoorthy/react-native-utils make:module Auth            # leave out the name to be asked
-npx @gnanamoorthy/react-native-utils make:screen Login           # asks which module it belongs to
-npx @gnanamoorthy/react-native-utils make:decision
-npx @gnanamoorthy/react-native-utils make:test-case
-npx @gnanamoorthy/react-native-utils find:decision auth token    # every word must match
-npx @gnanamoorthy/react-native-utils find:test-case not covered  # cases only tested by hand
-npx @gnanamoorthy/react-native-utils find:test-case '#3'         # by id
+npx @gnanamoorthy-parameshwaran/react-native-utils make:module Auth            # leave out the name to be asked
+npx @gnanamoorthy-parameshwaran/react-native-utils make:screen Login           # asks which module it belongs to
+npx @gnanamoorthy-parameshwaran/react-native-utils make:decision
+npx @gnanamoorthy-parameshwaran/react-native-utils make:test-case
+npx @gnanamoorthy-parameshwaran/react-native-utils find:decision auth token    # every word must match
+npx @gnanamoorthy-parameshwaran/react-native-utils find:test-case not covered  # cases only tested by hand
+npx @gnanamoorthy-parameshwaran/react-native-utils find:test-case '#3'         # by id
 ```
 
 Choices are dropdowns: ↑/↓ to move, type to filter, Enter to select. Where several answers are

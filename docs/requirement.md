@@ -1,6 +1,6 @@
 # OpenAPI Client Generator — Requirements & Implementation
 
-`@gnanamoorthy/react-native-utils` ships a code generator (`generateAPI`) that reads an
+`@gnanamoorthy-parameshwaran/react-native-utils` ships a code generator (`generateAPI`) that reads an
 OpenAPI spec (produced by a Laravel backend via dedoc/Scramble) and generates TypeScript types
 and React hooks that call the API through this package's own `createAPI`/`useAPI` runtime. This
 document records the requirements gathered while building it and the shape of the current
@@ -46,8 +46,8 @@ implementation.
 
 ### 2.3 CLI / packaging
 
-- Package renamed to `@gnanamoorthy/react-native-utils` so it can be run as
-  `npx @gnanamoorthy/react-native-utils generate-client --config <path>`.
+- Published as `@gnanamoorthy-parameshwaran/react-native-utils` so it can be run as
+  `npx @gnanamoorthy-parameshwaran/react-native-utils generate-client --config <path>`.
 - The CLI is a subcommand router (`generate-client` is the only subcommand today) so more can be
   added later without a breaking change.
 - The CLI is Node-only (uses `fs`/`path`/`os`/`child_process`) and is built separately from the
@@ -248,7 +248,7 @@ touching this package at all (§2.7) — nothing on the parsing side changes eit
 ### 3.4 CLI usage
 
 ```bash
-npx @gnanamoorthy/react-native-utils generate-client --config ./client-generator.config.json
+npx @gnanamoorthy-parameshwaran/react-native-utils generate-client --config ./client-generator.config.json
 ```
 
 Published via `package.json`'s `"bin": { "react-native-utils": "./lib/cli/scripts/cli.js" }`,

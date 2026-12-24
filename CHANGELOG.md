@@ -1,5 +1,13 @@
 # Changelog
 
+# [2.2.0](https://github.com/gnanamoorthy-parameshwaran/react-native-utils/compare/v2.1.1...v2.2.0) (2026-12-24)
+
+
+### Features
+
+* **cli:** move the CLI to src/scripts and add the project docs commands ([c7cb4df](https://github.com/gnanamoorthy-parameshwaran/react-native-utils/commit/c7cb4dfdc77d971122b7ea7e51318dbd00ebbd1b))
+* **projectDocs:** add module, decision and test case logs ([b1b99d6](https://github.com/gnanamoorthy-parameshwaran/react-native-utils/commit/b1b99d6d1f3dc3026c52d6d72f784e8e5b5484ea))
+
 ## [2.1.1](https://github.com/gnanamoorthy-parameshwaran/react-native-utils/compare/v2.1.0...v2.1.1) (2026-10-24)
 
 

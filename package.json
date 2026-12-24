@@ -1,6 +1,6 @@
 {
     "name": "@gnanamoorthy-parameshwaran/react-native-utils",
-    "version": "2.1.1",
+    "version": "2.2.0",
     "description": "Used to store the common utilities for react native app",
     "main": "./lib/module/index.js",
     "types": "./lib/typescript/src/index.d.ts",

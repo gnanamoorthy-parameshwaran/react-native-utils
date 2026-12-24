@@ -109,12 +109,15 @@ To publish, you need a classic GitHub personal access token with the `write:pack
 //npm.pkg.github.com/:_authToken=YOUR_TOKEN
 ```
 
-Create the release, then publish it. The package is built as part of publishing:
+On `main`, with everything committed, run:
 
 ```sh
-yarn release
-npm publish
+npm run release:publish
 ```
+
+It checks your token, type-checks and runs the tests, asks for the new version, pushes the commit and tag, creates the GitHub release, then builds and publishes the package. If only the last step fails, fix the cause and run `npm publish`; don't create the release again.
+
+Don't preview with `release-it --dry-run`: it still changes the version in `package.json`.
 
 ### Scripts
 

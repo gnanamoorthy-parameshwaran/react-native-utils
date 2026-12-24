@@ -30,7 +30,9 @@
         "clean": "del-cli lib",
         "build:cli": "tsc -p tsconfig.cli.json && chmod +x lib/cli/scripts/cli.js",
         "prepare": "bob build && npm run build:cli",
-        "release": "release-it --only-version"
+        "release": "release-it --only-version",
+        "release:check": "npm whoami --registry=https://npm.pkg.github.com && npm run typecheck && npm test",
+        "release:publish": "npm run release:check && npm run release && npm publish"
     },
     "keywords": [
         "react-native",

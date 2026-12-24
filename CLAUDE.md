@@ -91,7 +91,9 @@ and update this file when a decision changes.
 - The example app imports the published name, because Metro and Babel resolve the library by the `name`
   in `package.json`. `tsconfig.json` maps both names.
 - `SkillInstaller` finds the package root by that `name`; change them together.
-- `release-it` only versions, tags and creates the GitHub release; `npm publish` is a separate step.
+- `npm run release:publish` is the whole release: `release:check` (token, types, tests), then `release-it`
+  (version, tag, push, GitHub release), then `npm publish`. `release-it --dry-run` still writes the new
+  version to `package.json`, so restore the file afterwards.
 
 ## Skills and docs
 

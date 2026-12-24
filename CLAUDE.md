@@ -62,6 +62,25 @@ and update this file when a decision changes.
   (`npm run build:cli`) and before/after generation into scratch directories.
 - Full requirements: `docs/requirement.md`. Keep its §3.7 "Known scope limits" in sync.
 
+## CLI and project docs
+
+- One CLI entry for every command, `src/scripts/cli.ts`, outside any single package. It is compiled
+  with `rootDir: src` to `lib/cli/scripts/cli.js` (the `bin`). Node-only packages it uses are listed
+  in `tsconfig.cli.json` and excluded from bob and `tsconfig.build.json`.
+- `src/packages/projectDocs/` holds `make:module`, `make:screen`, `make:decision`, `find:decision`,
+  `make:test-case`, `find:test-case` (same Laravel-style layout). Files, all Markdown:
+  `docs/modules.md` (shared `## <module>` headings with screen bullets, sorted, rewritten on change;
+  `--modules`), `docs/decisions.md` and `docs/test-cases.md` (`--file`). Entries in both logs are
+  `## #<id> <title>` sections appended at the end; `LogRepository` + `MarkdownLog` hold the shared
+  append/parse/search, each log subclasses it.
+- Test cases are for manual testers: a `## Checklist` task list at the top (rebuilt on each add,
+  ticks kept), then each case with module, screens (multi-select), covered by (Unit test /
+  Integration test / Maestro (E2E), none = "Not covered"), created by/at, numbered steps and the
+  expected result.
+- Prompts mimic Artisan (`question [default]:`, ` > `) with plain `readline`, no prompt dependency.
+  Choices are arrow-key dropdowns (Space ticks for multi-select) with type-to-filter in a TTY, and
+  numbered lists (comma-separated for multi) when input is piped, which is what the tests use.
+
 ## Skills and docs
 
 - `skills/react-native-utils/` is the AI skill shipped to package users and installed with

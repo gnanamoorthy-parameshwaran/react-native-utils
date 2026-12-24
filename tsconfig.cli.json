@@ -1,6 +1,6 @@
 {
     "compilerOptions": {
-        "rootDir": "src/packages/generateAPI",
+        "rootDir": "src",
         "outDir": "lib/cli",
         "module": "node16",
         "moduleResolution": "node16",
@@ -17,5 +17,5 @@
         "strict": true,
         "verbatimModuleSyntax": false
     },
-    "include": ["src/packages/generateAPI/**/*.ts"]
+    "include": ["src/scripts/**/*.ts", "src/packages/generateAPI/**/*.ts", "src/packages/projectDocs/**/*.ts"]
 }

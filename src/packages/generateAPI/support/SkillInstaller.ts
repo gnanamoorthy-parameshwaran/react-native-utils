@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 
-const PACKAGE_NAME = '@gnanamoorthy/react-native-utils';
+const PACKAGE_NAME = '@gnanamoorthy-parameshwaran/react-native-utils';
 
 /**
  * Copies the package's bundled AI agent skill (`skills/react-native-utils`) into

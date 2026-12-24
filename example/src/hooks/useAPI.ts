@@ -1,4 +1,4 @@
-import {createAPI} from '@gnanamoorthy/react-native-utils';
+import {createAPI} from '@gnanamoorthy-parameshwaran/react-native-utils';
 
 const {useAPI, useQuery, useInfiniteQuery, invalidateQueries} = createAPI({
     baseURL: 'https://jsonplaceholder.typicode.com',

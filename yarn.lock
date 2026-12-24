@@ -2289,9 +2289,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@gnanamoorthy/react-native-utils@workspace:.":
+"@gnanamoorthy-parameshwaran/react-native-utils@workspace:.":
   version: 0.0.0-use.local
-  resolution: "@gnanamoorthy/react-native-utils@workspace:."
+  resolution: "@gnanamoorthy-parameshwaran/react-native-utils@workspace:."
   dependencies:
     "@commitlint/config-conventional": ^19.8.1
     "@eslint/compat": ^1.3.2

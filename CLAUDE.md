@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Decisions for working on `@gnanamoorthy/react-native-utils`. Follow these unless the user says otherwise,
+Decisions for working on `@gnanamoorthy-parameshwaran/react-native-utils`. Follow these unless the user says otherwise,
 and update this file when a decision changes.
 
 ## Code style
@@ -81,10 +81,22 @@ and update this file when a decision changes.
   Choices are arrow-key dropdowns (Space ticks for multi-select) with type-to-filter in a TTY, and
   numbered lists (comma-separated for multi) when input is piped, which is what the tests use.
 
+## Package name and publishing
+
+- Published privately to GitHub Packages as `@gnanamoorthy-parameshwaran/react-native-utils`; the registry requires
+  the scope to be the account that owns the package.
+- Apps install it under the npm alias `@gnanamoorthy/react-native-utils`, so imports and `node_modules/...`
+  paths in user docs, the shipped skill and its examples use the alias. `npx` commands use the published
+  name: npx can't find the alias, and the unscoped bin name could fetch an unrelated public package.
+- The example app imports the published name, because Metro and Babel resolve the library by the `name`
+  in `package.json`. `tsconfig.json` maps both names.
+- `SkillInstaller` finds the package root by that `name`; change them together.
+- `release-it` only versions, tags and creates the GitHub release; `npm publish` is a separate step.
+
 ## Skills and docs
 
 - `skills/react-native-utils/` is the AI skill shipped to package users and installed with
-  `npx @gnanamoorthy/react-native-utils add-skill`. It is the single source of truth for how the API
+  `npx @gnanamoorthy-parameshwaran/react-native-utils add-skill`. It is the single source of truth for how the API
   layer is used. Update it in the same change as any API change; its paths must work inside a user's
   project (`node_modules/...` or the GitHub repo). Its examples are typechecked by the project's `tsc`.
 - `.claude/skills/react-native-utils-api/` is the maintainer skill for this repository.

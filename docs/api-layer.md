@@ -156,7 +156,7 @@ Problems it solves:
 ## `generateAPI`: typed clients generated from the backend's spec
 
 ```sh
-npx @gnanamoorthy/react-native-utils generate-client --config ./client-generator.config.json
+npx @gnanamoorthy-parameshwaran/react-native-utils generate-client --config ./client-generator.config.json
 ```
 
 The generator reads the backend's OpenAPI spec and writes one hook per resource, plus TypeScript

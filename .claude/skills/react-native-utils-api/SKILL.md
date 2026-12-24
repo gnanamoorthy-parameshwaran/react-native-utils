@@ -1,9 +1,9 @@
 ---
 name: react-native-utils-api
-description: Work on the @gnanamoorthy/react-native-utils package itself -- its createAPI runtime (useAPI, useQuery, invalidateQueries), its generateAPI code generator (`generate-client`), the example app, and the AI skill the package ships to its users (`skills/react-native-utils`, installed with `add-skill`). Use whenever the task changes, debugs or tests code under src/packages/createAPI or src/packages/generateAPI, uses the API layer in the example app, or updates the shipped skill or the package docs.
+description: Work on the @gnanamoorthy-parameshwaran/react-native-utils package itself -- its createAPI runtime (useAPI, useQuery, invalidateQueries), its generateAPI code generator (`generate-client`), the example app, and the AI skill the package ships to its users (`skills/react-native-utils`, installed with `add-skill`). Use whenever the task changes, debugs or tests code under src/packages/createAPI or src/packages/generateAPI, uses the API layer in the example app, or updates the shipped skill or the package docs.
 ---
 
-# Maintaining @gnanamoorthy/react-native-utils (API layer)
+# Maintaining @gnanamoorthy-parameshwaran/react-native-utils (API layer)
 
 This repository contains:
 
@@ -11,7 +11,7 @@ This repository contains:
   all logic is in `client.ts`, shapes in `types.ts`.
 - **`src/packages/generateAPI`**: the Node-only CLI (`generate-client`, `add-skill`) and code generator.
 - **`skills/react-native-utils`**: the skill shipped to the package's **users** and copied into their
-  projects by `npx @gnanamoorthy/react-native-utils add-skill`. It's the single source of truth for
+  projects by `npx @gnanamoorthy-parameshwaran/react-native-utils add-skill`. It's the single source of truth for
   how the API layer is used.
 - **`example/`**: an app that consumes the package (`example/src/hooks/useAPI.ts` is its `createAPI` instance).
 
